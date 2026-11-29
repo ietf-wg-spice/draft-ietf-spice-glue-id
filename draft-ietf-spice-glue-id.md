@@ -52,6 +52,7 @@ author:
 normative:
   RFC3986:
   RFC5234:
+  RFC7405:
 
 informative:
   RFC1034:
@@ -226,9 +227,10 @@ described in {{new-prefixes}}.
 
 No registered Prefix may be a leading substring of another registered Prefix,
 so that every GLUE Identifier begins with exactly one registered Prefix.
-A Prefix is compared exactly as registered,
-except where its registration states that comparison is case-insensitive,
-as it is for the scheme and namespace of a URN.
+A Prefix is compared exactly as registered.
+For a Prefix for an existing identifier system, its registration may specify
+case-insensitive comparison for all or part of the Prefix, as for the scheme
+and namespace of a URN.
 
 ## Prefixes for Existing Identifier Systems {#existing-prefixes}
 
@@ -253,26 +255,27 @@ The specification referenced by the registration defines the syntax of the Exter
 Where an identifier system has no existing globally unique identifier form,
 a new Prefix of the form "glue_" name "_" can be registered.
 The name consists of a sequence of characters beginning with a
-letter or digit and followed by any combination of letters, digits,
+lowercase ASCII letter or digit and followed by any combination of
+lowercase ASCII letters, digits,
 hyphen ("-"), or period (".").
 This repertoire is compatible with DNS names {{RFC1034}}.
 The name MUST NOT contain an underscore,
 so the Prefix ends at the first underscore that follows "glue_".
-Although names are case-insensitive, the canonical form is
-lowercase and documents that specify names must do so with
-lowercase letters. An implementation should accept uppercase letters as
-equivalent to lowercase in names (e.g., allow "EXAMPLE" as
-well as "example") for the sake of robustness but should only produce lowercase
-names for consistency. There is a limit of 253 characters
-for the length of a name.
+All letters in a new Prefix MUST be lowercase ASCII.
+Implementations MUST NOT convert uppercase letters to lowercase when
+matching a new Prefix. The name is limited to 253 characters.
 In the form "glue_" name "_", the strings "glue_" and "_" are literal,
 and name is a placeholder for the registered name.
-The ABNF [RFC5234] for new Prefixes is:
+The ABNF {{RFC5234}} with case-sensitive literals {{RFC7405}} for new Prefixes is:
 
 ```
-new-prefix = "glue_" name "_"
-name = (ALPHA / DIGIT) *252( ALPHA / DIGIT / "-" / "." )
+new-prefix = %s"glue_" name "_"
+name = (lc-alpha / DIGIT) *252(lc-alpha / DIGIT / "-" / ".")
+lc-alpha = %x61-7A
 ```
+
+For example, `glue_duns_` is a valid new Prefix, but `glue_DUNS_`
+and `GLUE_duns_` are not.
 
 External Identifiers following a new Prefix consist of a sequence of unreserved characters
 {{Section 2.3 of RFC3986}}: letters, digits,
@@ -537,8 +540,9 @@ Prefix:
 For a Prefix for an existing identifier system,
 it is the leading portion of the identifier, as described in {{existing-prefixes}}.
 For a new Prefix, it MUST conform to the "new-prefix" syntax in {{new-prefixes}}
-and any letters MUST be expressed in lowercase characters.
-The registration states whether comparison of the Prefix is case-insensitive.
+and is compared exactly as registered.
+For a Prefix for an existing identifier system, the registration states whether
+comparison is case-insensitive for all or part of the Prefix.
 
 Example:
 : An example GLUE Identifier using the Prefix.
@@ -707,7 +711,7 @@ contributed to this specification.
   which makes them globally unique.
 * Prefixes for existing identifier systems are the leading portion of the existing identifier,
   such as "urn:lei:", and no new identifiers are defined for them.
-* Added new Prefixes of the form "glue_name_" for identifier systems without an existing globally unique form.
+* Added lowercase-only Prefixes of the form "glue_name_" for identifier systems without an existing globally unique form.
 * Removed the "glue:" URI scheme and its registration.
 * Renamed "Authority Identifier" to "Prefix".
 * Added recommendations for new Prefixes:

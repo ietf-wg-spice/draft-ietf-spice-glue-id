@@ -93,7 +93,7 @@ Every GLUE Identifier begins with a registered prefix that makes it globally uni
 The specification establishes an IANA registry of prefixes.
 Registered prefixes can be the leading portion of identifiers from existing organizational identifier systems,
 such as "urn:lei:",
-or can be new simple string prefixes of the form "glue_name_".
+or can be new simple string prefixes of the form "glue\_name\_".
 
 --- middle
 
@@ -115,7 +115,7 @@ the leading portion of the identifier as a Prefix, together with a reference to
 the specification that defines the identifiers.
 This specification does not create new identifiers for these systems.
 For identifier systems that have no such form,
-and for new systems, the registry also allows Prefixes of the simple form "glue_name_".
+and for new systems, the registry also allows Prefixes of the simple form "glue\_name\_".
 
 ## Requirements Notation and Conventions
 
@@ -183,7 +183,7 @@ are unique within South Korea, but there is no guarantee that an organization in
 Singapore will not be assigned the same identifier as an organization in South
 Korea. Upon registration of FEA, it would be
 necessary to separately register two different Prefixes (e.g.,
-glue_fea-sg_ and glue_fea-kr_) to provide differentiation between the two sets of External
+glue\_fea-sg\_ and glue\_fea-kr\_) to provide differentiation between the two sets of External
 Identifiers.
 
 ## Lifecycle of Identifiers {#lifecycle}
@@ -221,7 +221,7 @@ A GLUE Identifier is a string that begins with a Prefix registered
 in the registry established in {{GLUE-Prefix-Reg}},
 followed by the External Identifier allocated by the External Authority.
 A registered Prefix is either a Prefix for an existing identifier system,
-described in {{existing-prefixes}}, or a new "glue_" Prefix,
+described in {{existing-prefixes}}, or a new "glue\_" Prefix,
 described in {{new-prefixes}}.
 
 No registered Prefix may be a leading substring of another registered Prefix,
@@ -251,13 +251,13 @@ The specification referenced by the registration defines the syntax of the Exter
 ## New Prefixes {#new-prefixes}
 
 Where an identifier system has no existing globally unique identifier form,
-a new Prefix of the form "glue_" name "_" can be registered.
+a new Prefix of the form "glue\_" name "\_" can be registered.
 The name consists of a sequence of characters beginning with a
 letter or digit and followed by any combination of letters, digits,
 hyphen ("-"), or period (".").
 This repertoire is compatible with DNS names {{RFC1034}}.
 The name MUST NOT contain an underscore,
-so the Prefix ends at the first underscore that follows "glue_".
+so the Prefix ends at the first underscore that follows "glue\_".
 Although names are case-insensitive, the canonical form is
 lowercase and documents that specify names must do so with
 lowercase letters. An implementation should accept uppercase letters as
@@ -265,14 +265,14 @@ equivalent to lowercase in names (e.g., allow "EXAMPLE" as
 well as "example") for the sake of robustness but should only produce lowercase
 names for consistency. There is a limit of 253 characters
 for the length of a name.
-In the form "glue_" name "_", the strings "glue_" and "_" are literal,
+In the form "glue\_" name "_", the strings "glue\_" and "\_" are literal,
 and name is a placeholder for the registered name.
 The ABNF [RFC5234] for new Prefixes is:
 
-```
+~~~ abnf
 new-prefix = "glue_" name "_"
 name = (ALPHA / DIGIT) *252( ALPHA / DIGIT / "-" / "." )
-```
+~~~
 
 External Identifiers following a new Prefix consist of a sequence of unreserved characters
 {{Section 2.3 of RFC3986}}: letters, digits,
@@ -313,17 +313,17 @@ This character set is a subset of the Unicode Assignables subset defined in {{RF
 There is a limit of 1000 characters for an External Identifier following a new Prefix.
 The ABNF [RFC5234] for such GLUE Identifiers is:
 
-```
+~~~ abnf
 glue-identifier = new-prefix external-identifier
 external-identifier = 1*1000( ALPHA / DIGIT / "-" / "." / "_" / "~" )
-```
+~~~
 
-For example, the following is a GLUE Identifier using the Prefix "glue_duns_"
+For example, the following is a GLUE Identifier using the Prefix "glue\_duns\_"
 and the External Identifier "123456789".
 
-```
+~~~
 glue_duns_123456789
-```
+~~~
 
 ### Recommendations for New Prefixes {#recommendations}
 
@@ -337,7 +337,7 @@ The following recommendations apply to documents that register new Prefixes.
 - Consider using a UUID {{RFC9562}} in its lowercase hexadecimal string form
   as the External Identifier,
   because a UUID can be generated without coordination and is URL-safe.
-  For example, "glue_business-registry.example_3f2504e0-4f89-41d3-9a0c-0305e82c3301".
+  For example, "glue\_business-registry.example\_3f2504e0-4f89-41d3-9a0c-0305e82c3301".
 
 - Restrict both the name and the External Identifier to URL-safe characters,
   as defined by this section.
@@ -354,8 +354,8 @@ are registered as the leading portion of that form.
 | GLEIF            | urn:lei:                         |
 | IANA (PEN)       | urn:oid:1.3.6.1.4.1.             |
 | Wikidata         | https://www.wikidata.org/entity/ |
-| Dun & Bradstreet | glue_duns_                       |
-| ISO/IEC 6523     | glue_iso6523_                    |
+| Dun & Bradstreet | glue\_duns\_                     |
+| ISO/IEC 6523     | glue\_iso6523\_                  |
 {: #glue-def title='Defined GLUE Prefixes'}
 
 These are registered in the GLUE Prefix Registry
@@ -439,7 +439,7 @@ Each entry registers a Prefix for use in GLUE Identifiers.
 The organization responsible for the Prefix is recorded.
 A registered Prefix is either the leading portion of an identifier
 in an existing organizational identifier system (such as "urn:lei:"),
-or a new Prefix of the form "glue_name_" as defined in {{new-prefixes}}.
+or a new Prefix of the form "glue\_name\_" as defined in {{new-prefixes}}.
 
 IANA is requested to create the
 "GLobal Unique Enterprise (GLUE) Identifiers"
@@ -627,14 +627,14 @@ Specification Document(s):
 : {{prefixes}} of \[\[ this specification ]], [WIKIDATA]
 
 
-#### glue_duns_
+#### glue\_duns\_
 
 {:compact}
 Prefix:
-: glue_duns_
+: glue\_duns\_
 
 Example:
-: glue_duns_123456789
+: glue\_duns\_123456789
 
 Organization:
 : Dun & Bradstreet
@@ -649,14 +649,14 @@ Specification Document(s):
 : {{prefixes}} of \[\[ this specification ]], [DUNS]
 
 
-#### glue_iso6523_
+#### glue\_iso6523\_
 
 {:compact}
 Prefix:
-: glue_iso6523_
+: glue\_iso6523\_
 
 Example:
-: glue_iso6523_0060.123456789
+: glue\_iso6523\_0060.123456789
 
 Organization:
 : ISO/IEC 6523
@@ -707,7 +707,7 @@ contributed to this specification.
   which makes them globally unique.
 * Prefixes for existing identifier systems are the leading portion of the existing identifier,
   such as "urn:lei:", and no new identifiers are defined for them.
-* Added new Prefixes of the form "glue_name_" for identifier systems without an existing globally unique form.
+* Added new Prefixes of the form "glue\_name\_" for identifier systems without an existing globally unique form.
 * Removed the "glue:" URI scheme and its registration.
 * Renamed "Authority Identifier" to "Prefix".
 * Added recommendations for new Prefixes:

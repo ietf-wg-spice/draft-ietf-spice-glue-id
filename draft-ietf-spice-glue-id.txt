@@ -5,11 +5,11 @@
 Secure Patterns for Internet CrEdentials                    B. W. Zundel
 Internet-Draft                                                          
 Intended status: Standards Track                               P. Dingle
-Expires: 2 June 2027                               Microsoft Corporation
+Expires: 4 July 2027                               Microsoft Corporation
                                                              M. B. Jones
                                                   Self-Issued Consulting
                                                                O. Steele
-                                                        29 November 2026
+                                                        31 December 2026
 
 
               GLobal Unique Enterprise (GLUE) Identifiers
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 2 June 2027.
+   This Internet-Draft will expire on 4 July 2027.
 
 Copyright Notice
 
@@ -713,9 +713,10 @@ Acknowledgments
 
    Amanda Baber, Carsten Bormann, Mohamed Boucadair, Tim Bray, Deb
    Cooley, Patrik Fältström, Arnt Gulbrandsen, Sue Hares, John Klensin,
-   Erik Kline, Martin Lindström, Rohan Mahy, James Manger, Peter Saint-
-   Andre, Orie Steele, Alexander (A.J.)  Stein, Martin Thomson, Éric
-   Vyncke, Dale Worley, and Peter Yee contributed to this specification.
+   Erik Kline, Martin Lindström, Rohan Mahy, James Manger, Marc Molas,
+   Peter Saint-Andre, Orie Steele, Alexander (A.J.)  Stein, Martin
+   Thomson, Éric Vyncke, Dale Worley, and Peter Yee contributed to this
+   specification.
 
 Document History
 

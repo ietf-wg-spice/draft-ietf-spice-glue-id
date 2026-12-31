@@ -1,9 +1,12 @@
-# SPICE GLUE: GLobal Unique Enterprise Identifiers
+<!-- regenerate: on (set to off if you edit this file) -->
 
-This is the working area for the individual Internet-Draft, "SPICE GLUE: GLobal Unique Enterprise Identifiers".
+# GLobal Unique Enterprise (GLUE) Identifiers
+
+This is the working area for the IETF [SPICE Working Group](https://datatracker.ietf.org/group/spice/documents/) Internet-Draft, "GLobal Unique Enterprise (GLUE) Identifiers".
 
 * [Editor's Copy](https://ietf-wg-spice.github.io/draft-ietf-spice-glue-id/#go.draft-ietf-spice-glue-id.html)
 * [Datatracker Page](https://datatracker.ietf.org/doc/draft-ietf-spice-glue-id)
+* [Working Group Draft](https://datatracker.ietf.org/doc/html/draft-ietf-spice-glue-id)
 * [Compare Editor's Copy to Working Group Draft](https://ietf-wg-spice.github.io/draft-ietf-spice-glue-id/#go.draft-ietf-spice-glue-id.diff)
 
 
@@ -12,9 +15,8 @@ This is the working area for the individual Internet-Draft, "SPICE GLUE: GLobal 
 See the
 [guidelines for contributions](https://github.com/ietf-wg-spice/draft-ietf-spice-glue-id/blob/main/CONTRIBUTING.md).
 
-Contributions can be made by creating pull requests.
-The GitHub interface supports creating pull requests using the Edit (✏) button.
-
+The contributing file also has tips on how to make contributions, if you
+don't already know how to do that.
 
 ## Command Line Usage
 

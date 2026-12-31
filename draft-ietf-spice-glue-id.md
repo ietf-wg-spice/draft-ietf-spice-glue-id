@@ -64,6 +64,12 @@ informative:
   DUNS:
     title: D-U-N-S Numbers
     target: https://www.dnb.com/en-us/smb/duns/what-is-a-duns-number.html
+  ETSI-319412-1:
+    title: "ETSI EN 319 412-1 V1.7.1: Electronic Signatures and Trust Infrastructures (ESI); Certificate Profiles; Part 1: Overview and common data structures"
+    author:
+      org: ETSI
+    date: 2026-05
+    target: https://www.etsi.org/deliver/etsi_en/319400_319499/31941201/01.07.01_60/en_31941201v010701p.pdf
   LEI:
     title: Legal Entity Identifier (LEI)
     date: 2020
@@ -359,6 +365,7 @@ are registered as the leading portion of that form.
 | Wikidata         | https://www.wikidata.org/entity/ |
 | Dun & Bradstreet | glue_duns_                       |
 | ISO/IEC 6523     | glue_iso6523_                    |
+| EUID             | glue\_euid\_                     |
 {: #glue-def title='Defined GLUE Prefixes'}
 
 These are registered in the GLUE Prefix Registry
@@ -375,6 +382,25 @@ iso.org.dod.internet.private.enterprise (1.3.6.1.4.1),
 under which IANA allocates Private Enterprise Numbers (PEN) [PEN]
 to organizations {{RFC9371}}.
 Its URN form is defined in {{RFC3061}}.
+
+## European Unique Identifiers {#euid}
+
+The European Unique Identifier (EUID) identifies companies and branches
+in the interconnected European business registers.
+The Prefix "glue\_euid\_" is followed by an EUID exactly as defined in
+Section 5.1.4 of {{ETSI-319412-1}} (requirement LEG-5.1.4-07, item b),
+without the "NTR", country code and hyphen that precede it in certificates.
+For this Prefix, External Identifiers are case-sensitive.
+For example:
+
+~~~
+glue_euid_DED2601V.HRB12345
+glue_euid_ITRI.01234567890
+glue_euid_ROONRC.J40/01234/5678
+~~~
+
+The last example contains slashes, as some Romanian registration numbers do.
+It is not safe to use as a URL path segment or as a file name.
 
 ## Related Identifiers {#related}
 
@@ -673,6 +699,28 @@ Change Controller:
 
 Specification Document(s):
 : {{prefixes}} of \[\[ this specification ]], [ISO6523]
+
+
+#### glue\_euid\_
+
+{:compact}
+Prefix:
+: glue\_euid\_
+
+Example:
+: glue\_euid\_DED2601V.HRB12345
+
+Organization:
+: European Commission
+
+Transformation Rules:
+: N/A
+
+Change Controller:
+: IETF
+
+Specification Document(s):
+: {{euid}} of \[\[ this specification ]], {{ETSI-319412-1}}
 
 
 --- back
